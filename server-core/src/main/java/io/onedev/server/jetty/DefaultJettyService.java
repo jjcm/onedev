@@ -141,6 +141,7 @@ public class DefaultJettyService implements JettyService, Serializable {
 		handlers.addHandler(new ProbeHandler(() -> OneDev.getInstance().isReady()
 				&& !OneDev.getInstance().isStopping()
 				&& !OneDev.getMaintenanceFile(Bootstrap.installDir).exists()));
+		handlers.addHandler(new PrecompressedAssetHandler(servletContextHandler));
 		handlers.addHandler(gzipHandler);
         server.setHandler(handlers);
         
