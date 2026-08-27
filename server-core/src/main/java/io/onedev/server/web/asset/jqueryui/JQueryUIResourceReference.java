@@ -9,7 +9,9 @@ import org.apache.wicket.markup.head.HeaderItem;
 import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
+import io.onedev.server.web.resourcebundle.ResourceBundle;
 
+@ResourceBundle
 public class JQueryUIResourceReference extends JavaScriptResourceReference {
 
 	private static final long serialVersionUID = 1L;
