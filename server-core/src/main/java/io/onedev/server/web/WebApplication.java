@@ -149,6 +149,12 @@ public class WebApplication extends org.apache.wicket.protocol.http.WebApplicati
 		getJavaScriptLibrarySettings().setJQueryReference(new JavaScriptResourceReference(
 				JQueryResourceReference.class, "jquery/jquery-3.5.1.min.js"));
 		
+		/*
+		 * Move scripts rendered in the document head to the end of body, so the browser paints 
+		 * the server-rendered content without blocking on script downloads
+		 */
+		getRequestCycleSettings().addResponseFilter(new DeferredScriptsResponseFilter());
+		
 		getStoreSettings().setFileStoreFolder(Bootstrap.getTempDir());
 		
 		/*

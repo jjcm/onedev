@@ -346,7 +346,7 @@ public abstract class BasePage extends WebPage {
 				if (getPage() instanceof SimplePage && getPage().visitChildren(BeanEditor.class, visitor) != null)
 					builder.append(" force-ordinary-style ");
 
-				return String.format("$('html').addClass('%s');", builder.toString());
+				return String.format("document.documentElement.className += ' %s';", builder.toString());
 			}
 
 		}).setEscapeModelStrings(false));

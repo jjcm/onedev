@@ -182,6 +182,15 @@ import io.onedev.server.web.page.user.UserPage;
 import io.onedev.server.web.util.WicketUtils;
 
 public abstract class LayoutPage extends BasePage {
+
+	/*
+	 * Scripts render at the end of body, so event handler attributes that may fire before
+	 * page scripts execute (for instance image onload) must wait for boot to complete
+	 */
+	private static String deferUntilBooted(String script) {
+		return "var el=this;(function f(){if(window.onedev&&onedev.server&&onedev.server.layout)(function(){"
+				+ script + "}).call(el);else setTimeout(f,100);})();";
+	}
 	
 	private AbstractDefaultAjaxBehavior commandPaletteBehavior;
 
@@ -813,12 +822,12 @@ public abstract class LayoutPage extends BasePage {
 						var newVersionStatus = getUpdateCheckService().getNewVersionStatus();
 						if (newVersionStatus != null) {
 							tag.put("src", "/~img/new-" + newVersionStatus + ".svg");
-							tag.put("onload", "onedev.server.layout.onNewVersionStatusIconLoaded();");
+							tag.put("onload", deferUntilBooted("onedev.server.layout.onNewVersionStatusIconLoaded();"));
 						} else {
 							tag.put("src", checkUpdateUrl + "/icon.svg");
 							var script = String.format("onedev.server.layout.onNewVersionStatusIconLoaded(%s);",
 									newVersionStatusBehavior.getCallbackFunction(explicit("newVersionStatus")));
-							tag.put("onload", script);
+							tag.put("onload", deferUntilBooted(script));
 						}
 					}
 
