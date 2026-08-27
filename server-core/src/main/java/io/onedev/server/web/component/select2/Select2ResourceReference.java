@@ -8,7 +8,9 @@ import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 
 import io.onedev.server.web.asset.mousewheel.MouseWheelResourceReference;
 import io.onedev.server.web.page.base.BaseDependentResourceReference;
+import io.onedev.server.web.resourcebundle.ResourceBundle;
 
+@ResourceBundle
 public class Select2ResourceReference extends BaseDependentResourceReference {
 
 	private static final long serialVersionUID = 1L;

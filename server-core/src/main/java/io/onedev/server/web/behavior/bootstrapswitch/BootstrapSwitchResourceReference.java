@@ -9,7 +9,9 @@ import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 
 import io.onedev.server.web.page.base.BaseDependentCssResourceReference;
 import io.onedev.server.web.page.base.BaseDependentResourceReference;
+import io.onedev.server.web.resourcebundle.ResourceBundle;
 
+@ResourceBundle
 public class BootstrapSwitchResourceReference extends BaseDependentResourceReference {
 
 	private static final long serialVersionUID = 1L;

@@ -10,7 +10,9 @@ import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
 import org.apache.wicket.request.resource.CssResourceReference;
 import org.apache.wicket.request.resource.JavaScriptResourceReference;
+import io.onedev.server.web.resourcebundle.ResourceBundle;
 
+@ResourceBundle
 public class DropzoneResourceReference extends JavaScriptResourceReference {
 
 	private static final long serialVersionUID = 1L;

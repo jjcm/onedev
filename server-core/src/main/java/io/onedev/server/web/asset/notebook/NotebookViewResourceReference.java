@@ -10,7 +10,9 @@ import org.apache.wicket.request.resource.JavaScriptResourceReference;
 import io.onedev.server.web.asset.marked.MarkedResourceReference;
 import io.onedev.server.web.page.base.BaseDependentCssResourceReference;
 import io.onedev.server.web.page.base.BaseDependentResourceReference;
+import io.onedev.server.web.resourcebundle.ResourceBundle;
 
+@ResourceBundle
 public class NotebookViewResourceReference extends BaseDependentResourceReference {
 
 	private static final long serialVersionUID = 1L;
