@@ -19,7 +19,9 @@ import io.onedev.server.web.component.commit.status.CommitStatusCssResourceRefer
 import io.onedev.server.web.component.link.copytoclipboard.CopyToClipboardResourceReference;
 import io.onedev.server.web.page.base.BaseDependentCssResourceReference;
 import io.onedev.server.web.page.base.BaseDependentResourceReference;
+import io.onedev.server.web.resourcebundle.ResourceBundle;
 
+@ResourceBundle
 public class MarkdownResourceReference extends BaseDependentResourceReference {
 
 	public MarkdownResourceReference() {
