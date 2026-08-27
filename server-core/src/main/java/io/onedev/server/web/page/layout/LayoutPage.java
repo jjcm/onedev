@@ -188,7 +188,7 @@ public abstract class LayoutPage extends BasePage {
 	 * page scripts execute (for instance image onload) must wait for boot to complete
 	 */
 	private static String deferUntilBooted(String script) {
-		return "var el=this;(function f(){if(window.onedev&&onedev.server&&onedev.server.layout)(function(){"
+		return "var el=this;(function f(){if(window.onedev&&onedev.server&&onedev.server.layout&&window.Wicket&&Wicket.Ajax)(function(){"
 				+ script + "}).call(el);else setTimeout(f,100);})();";
 	}
 	

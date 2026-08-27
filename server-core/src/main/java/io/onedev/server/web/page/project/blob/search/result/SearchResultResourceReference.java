@@ -9,7 +9,9 @@ import org.apache.wicket.request.resource.CssResourceReference;
 
 import io.onedev.server.web.asset.uri.URIResourceReference;
 import io.onedev.server.web.page.base.BaseDependentResourceReference;
+import io.onedev.server.web.resourcebundle.ResourceBundle;
 
+@ResourceBundle
 public class SearchResultResourceReference extends BaseDependentResourceReference {
 
 	private static final long serialVersionUID = 1L;
